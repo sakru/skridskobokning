@@ -1,0 +1,26 @@
+ER-diagram - Skridskobokning
+
+customers    (1) -------- (0..*) bookings
+bookings     (1) -------- (0..*) booking_lines
+skate_sizes  (1) -------- (0..*) booking_lines
+
+customers
+  PK      customer_id    INT UNSIGNED
+          customer_name  VARCHAR(100)
+
+bookings
+  PK      booking_id     INT UNSIGNED
+  FK      customer_id    INT UNSIGNED
+          rental_date    DATE
+
+skate_sizes
+  PK      size        TINYINT UNSIGNED
+
+booking_lines
+  PK, FK  booking_id     INT UNSIGNED
+  PK, FK  size        TINYINT UNSIGNED
+          quantity       SMALLINT UNSIGNED
+
+PK = primärnyckel. FK = främmande nyckel. 0..* = noll eller flera.
+booking_lines har en sammansatt nyckel (booking_id, size).
+Bokningar och storlekar har en M:N-relation via booking_lines.

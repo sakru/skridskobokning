@@ -1,5 +1,5 @@
 # Boka skridskor på isbanan
 
-Tre kunder hämtar skridskor samma dag. Erik behöver ett par, Johan två par med sitt barn och Anders tre par med sin familj.
+En kund bokar skridskor till ett datum. Samma bokning kan innehålla flera storlekar och antal par för hela sällskapet. Den 16 januari 2027 bokar Erik ett par till sig själv, Johan två par till sig själv och sitt barn och Anders tre par till sin familj.
 
-En bokning ska spara datum, storlekar och antal par.
+Se [ER-diagrammet](database-diagram.txt).
