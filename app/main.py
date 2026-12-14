@@ -28,9 +28,23 @@ def show_booking(cursor):
     show_rows(cursor, ("Boknings-ID", "Kundnamn", "Datum", "Storlek", "Antal par"))
 
 
+def search_bookings(cursor):
+    name = input("Sök på namn (Enter visar alla): ").strip()
+    cursor.execute(
+        """SELECT b.booking_id, c.customer_name, b.rental_date, l.size, l.quantity
+           FROM bookings AS b
+           JOIN customers AS c ON c.customer_id = b.customer_id
+           JOIN booking_lines AS l ON l.booking_id = b.booking_id
+           WHERE c.customer_name LIKE %s
+           ORDER BY b.rental_date, b.booking_id, l.size""",
+        (f"%{name}%",),
+    )
+    show_rows(cursor, ("Boknings-ID", "Kundnamn", "Datum", "Storlek", "Antal par"))
+
+
 def menu(connection, cursor):
     while True:
-        print("\n1. Visa bokning  0. Avsluta")
+        print("\n1. Visa bokning  2. Sök bokningar  0. Avsluta")
         choice = input("Välj: ").strip()
         if choice == "0":
             return
@@ -38,6 +52,8 @@ def menu(connection, cursor):
         try:
             if choice == "1":
                 show_booking(cursor)
+            elif choice == "2":
+                search_bookings(cursor)
             else:
                 print("Välj ett nummer från menyn.")
         except ValueError:

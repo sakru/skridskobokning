@@ -25,4 +25,4 @@ Ange ditt MySQL-användarnamn och lösenord i programmet. I en ny terminal kör 
 
 ## Prova programmet
 
-Välj 1 och skriv boknings-ID 3 för att visa Anders tre par.
+Välj 1 för att visa en bokning med ID, eller 2 för att söka på namn.
