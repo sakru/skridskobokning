@@ -2,4 +2,27 @@
 
 En kund bokar skridskor till ett datum. Samma bokning kan innehålla flera storlekar och antal par för hela sällskapet. Den 16 januari 2027 bokar Erik ett par till sig själv, Johan två par till sig själv och sitt barn och Anders tre par till sin familj.
 
-Se [ER-diagrammet](database-diagram.txt).
+## Installera och starta
+
+Starta lokal MySQL 8.4 och använd Python 3.12–3.14. Kör `mysql -u root -p` från projektmappen. Läs in schemat och testdata en gång.
+
+```text
+SOURCE schema.sql;
+SOURCE data.sql;
+exit
+```
+
+Installera drivrutinen och starta programmet från terminalen.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r app/requirements.txt
+python app/main.py
+```
+
+Ange ditt MySQL-användarnamn och lösenord i programmet. I en ny terminal kör du `source .venv/bin/activate` och `python app/main.py`.
+
+## Prova programmet
+
+Välj 1 och skriv boknings-ID 3 för att visa Anders tre par.
