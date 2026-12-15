@@ -24,3 +24,25 @@ SELECT rental_date, COUNT(DISTINCT booking_id) AS bookings,
 FROM booking_details
 GROUP BY rental_date
 ORDER BY rental_date;
+
+START TRANSACTION;
+
+INSERT INTO bookings (customer_id, rental_date) VALUES (1, '2027-01-18');
+SET @demo_booking_id = LAST_INSERT_ID();
+INSERT INTO booking_lines (booking_id, size, quantity)
+VALUES (@demo_booking_id, 42, 2);
+
+SELECT booking_id, customer_name, rental_date, size, quantity
+FROM booking_details
+WHERE booking_id = @demo_booking_id;
+
+UPDATE bookings
+SET rental_date = '2027-01-19'
+WHERE booking_id = @demo_booking_id;
+
+SELECT booking_id, customer_name, rental_date, size, quantity
+FROM booking_details
+WHERE booking_id = @demo_booking_id;
+
+DELETE FROM bookings WHERE booking_id = @demo_booking_id;
+ROLLBACK;

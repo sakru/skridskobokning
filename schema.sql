@@ -12,6 +12,7 @@ CREATE TABLE bookings (
     booking_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     customer_id INT UNSIGNED NOT NULL,
     rental_date DATE NOT NULL,
+    INDEX idx_bookings_rental_date (rental_date),
     FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
         ON DELETE RESTRICT
 ) ENGINE = InnoDB;
@@ -27,7 +28,8 @@ CREATE TABLE booking_lines (
     quantity SMALLINT UNSIGNED NOT NULL,
     PRIMARY KEY (booking_id, size),
     CHECK (quantity > 0),
-    FOREIGN KEY (booking_id) REFERENCES bookings (booking_id),
+    FOREIGN KEY (booking_id) REFERENCES bookings (booking_id)
+        ON DELETE CASCADE,
     FOREIGN KEY (size) REFERENCES skate_sizes (size)
         ON DELETE RESTRICT
 ) ENGINE = InnoDB;

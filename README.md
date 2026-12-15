@@ -29,3 +29,5 @@ Välj 1 och skapa en bokning för kund 1 med storlekarna 42:1 och 32:1.
 Välj 2 och sök sedan efter kundens namn.
 
 Välj 5 för att se antal bokningar och par per datum.
+
+Alternativ 3 ändrar bokningsdatum och alternativ 4 avbokar.

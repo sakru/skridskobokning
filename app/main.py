@@ -72,7 +72,8 @@ def search_bookings(cursor):
 
 def menu(connection, cursor):
     while True:
-        print("\n1. Ny bokning  2. Sök bokningar  5. Dagsrapport  0. Avsluta")
+        print("\n1. Ny bokning  2. Sök bokningar  3. Ändra datum  4. Avboka")
+        print("5. Dagsrapport  6. Ny kund  0. Avsluta")
         choice = input("Välj: ").strip()
         if choice == "0":
             return
@@ -82,6 +83,18 @@ def menu(connection, cursor):
                 create_booking(connection, cursor)
             elif choice == "2":
                 search_bookings(cursor)
+            elif choice == "3":
+                booking_id = int(input("Bokningens ID: "))
+                rental_date = date.fromisoformat(input("Nytt datum (ÅÅÅÅ-MM-DD): ").strip())
+                cursor.execute(
+                    "UPDATE bookings SET rental_date = %s WHERE booking_id = %s",
+                    (rental_date, booking_id),
+                )
+                print(f"Ändrade bokningar: {cursor.rowcount}")
+            elif choice == "4":
+                booking_id = int(input("Bokningens ID: "))
+                cursor.execute("DELETE FROM bookings WHERE booking_id = %s", (booking_id,))
+                print(f"Avbokade bokningar: {cursor.rowcount}")
             elif choice == "5":
                 cursor.execute(
                     """SELECT rental_date, COUNT(DISTINCT booking_id) AS bookings,
@@ -91,6 +104,12 @@ def menu(connection, cursor):
                        ORDER BY rental_date"""
                 )
                 show_rows(cursor, ("Datum", "Bokningar", "Antal par"))
+            elif choice == "6":
+                name = input("Kundens namn: ").strip()
+                if not name or len(name) > 100:
+                    raise ValueError("Ange ett namn med 1 till 100 tecken.")
+                cursor.execute("INSERT INTO customers (customer_name) VALUES (%s)", (name,))
+                print(f"Kund {cursor.lastrowid} sparad.")
             else:
                 print("Välj ett nummer från menyn.")
         except ValueError:
