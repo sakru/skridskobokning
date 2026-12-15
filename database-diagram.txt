@@ -24,3 +24,4 @@ booking_lines
 PK = primärnyckel. FK = främmande nyckel. 0..* = noll eller flera.
 booking_lines har en sammansatt nyckel (booking_id, size).
 Bokningar och storlekar har en M:N-relation via booking_lines.
+Programmet kräver minst en rad när en bokning skapas.

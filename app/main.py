@@ -15,7 +15,7 @@ def show_rows(cursor, headings):
         print(*row, sep=" | ")
 
 
-def create_booking(cursor):
+def create_booking(connection, cursor):
     cursor.execute("SELECT customer_id, customer_name FROM customers ORDER BY customer_id")
     show_rows(cursor, ("Kund-ID", "Kundnamn"))
     customer_id = int(input("Kundens ID: "))
@@ -33,16 +33,22 @@ def create_booking(cursor):
         size, quantity = entry.split(":")
         booking_lines.append((int(size), int(quantity)))
 
-    cursor.execute(
-        "INSERT INTO bookings (customer_id, rental_date) VALUES (%s, %s)",
-        (customer_id, rental_date),
-    )
-    booking_id = cursor.lastrowid
-    for size, quantity in booking_lines:
+    connection.start_transaction()
+    try:
         cursor.execute(
-            "INSERT INTO booking_lines (booking_id, size, quantity) VALUES (%s, %s, %s)",
-            (booking_id, size, quantity),
+            "INSERT INTO bookings (customer_id, rental_date) VALUES (%s, %s)",
+            (customer_id, rental_date),
         )
+        booking_id = cursor.lastrowid
+        for size, quantity in booking_lines:
+            cursor.execute(
+                "INSERT INTO booking_lines (booking_id, size, quantity) VALUES (%s, %s, %s)",
+                (booking_id, size, quantity),
+            )
+        connection.commit()
+    except Error:
+        connection.rollback()
+        raise
     print(f"Bokning {booking_id} sparad.")
 
 
@@ -69,7 +75,7 @@ def menu(connection, cursor):
 
         try:
             if choice == "1":
-                create_booking(cursor)
+                create_booking(connection, cursor)
             elif choice == "2":
                 search_bookings(cursor)
             else:

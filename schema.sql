@@ -4,7 +4,8 @@ USE skridskobokning;
 
 CREATE TABLE customers (
     customer_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    customer_name VARCHAR(100) NOT NULL
+    customer_name VARCHAR(100) NOT NULL,
+    CHECK (CHAR_LENGTH(TRIM(customer_name)) > 0)
 ) ENGINE = InnoDB;
 
 CREATE TABLE bookings (
@@ -16,7 +17,8 @@ CREATE TABLE bookings (
 ) ENGINE = InnoDB;
 
 CREATE TABLE skate_sizes (
-    size TINYINT UNSIGNED PRIMARY KEY
+    size TINYINT UNSIGNED PRIMARY KEY,
+    CHECK (size > 0)
 ) ENGINE = InnoDB;
 
 CREATE TABLE booking_lines (
@@ -24,6 +26,7 @@ CREATE TABLE booking_lines (
     size TINYINT UNSIGNED NOT NULL,
     quantity SMALLINT UNSIGNED NOT NULL,
     PRIMARY KEY (booking_id, size),
+    CHECK (quantity > 0),
     FOREIGN KEY (booking_id) REFERENCES bookings (booking_id),
     FOREIGN KEY (size) REFERENCES skate_sizes (size)
         ON DELETE RESTRICT
