@@ -4,11 +4,12 @@ En kund bokar skridskor till ett datum. Samma bokning kan innehålla flera storl
 
 ## Installera och starta
 
-Starta lokal MySQL 8.4 och använd Python 3.12–3.14. Kör `mysql -u root -p` från projektmappen. Läs in schemat och testdata en gång.
+Starta lokal MySQL 8.4 och använd Python 3.12–3.14. Kör `mysql -u root -p` från projektmappen. Kör sedan de här kommandona en gång och spara lösenordet för `skridskor_app` som visas.
 
 ```text
 SOURCE schema.sql;
 SOURCE data.sql;
+SOURCE app/permissions.sql;
 exit
 ```
 
@@ -21,7 +22,7 @@ python -m pip install -r app/requirements.txt
 python app/main.py
 ```
 
-Ange ditt MySQL-användarnamn och lösenord i programmet. I en ny terminal kör du `source .venv/bin/activate` och `python app/main.py`.
+Ange appkontots lösenord i programmet. I en ny terminal kör du `source .venv/bin/activate` och `python app/main.py`.
 
 ## Prova programmet
 

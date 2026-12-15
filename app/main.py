@@ -120,11 +120,10 @@ def menu(connection, cursor):
 
 def main():
     try:
-        user = input("MySQL-användare: ").strip()
-        password = getpass("Lösenord: ")
+        password = getpass("Lösenord för skridskor_app: ")
         with mysql.connector.connect(
             host="127.0.0.1",
-            user=user,
+            user="skridskor_app",
             password=password,
             database="skridskobokning",
             autocommit=True,
