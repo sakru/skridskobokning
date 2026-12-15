@@ -10,4 +10,17 @@ ORDER BY l.size;
 SELECT booking_id, customer_name, rental_date, size, quantity
 FROM booking_details
 WHERE customer_name LIKE '%an%'
-ORDER BY rental_date, booking_id, size;
+ORDER BY rental_date, booking_id, size
+LIMIT 3 OFFSET 0;
+
+SELECT booking_id, customer_name, rental_date, size, quantity
+FROM booking_details
+WHERE customer_name LIKE '%an%'
+ORDER BY rental_date, booking_id, size
+LIMIT 3 OFFSET 3;
+
+SELECT rental_date, COUNT(DISTINCT booking_id) AS bookings,
+       SUM(quantity) AS pairs
+FROM booking_details
+GROUP BY rental_date
+ORDER BY rental_date;

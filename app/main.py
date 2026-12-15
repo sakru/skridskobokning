@@ -54,19 +54,25 @@ def create_booking(connection, cursor):
 
 def search_bookings(cursor):
     name = input("Sök på namn (Enter visar alla): ").strip()
+    page = int(input("Sida (Enter visar sida 1): ") or "1")
+    if page < 1:
+        raise ValueError("Sidnumret börjar på 1.")
+
+    offset = (page - 1) * 5
     cursor.execute(
         """SELECT booking_id, customer_name, rental_date, size, quantity
            FROM booking_details
            WHERE customer_name LIKE %s
-           ORDER BY rental_date, booking_id, size""",
-        (f"%{name}%",),
+           ORDER BY rental_date, booking_id, size
+           LIMIT 5 OFFSET %s""",
+        (f"%{name}%", offset),
     )
     show_rows(cursor, ("Boknings-ID", "Kundnamn", "Datum", "Storlek", "Antal par"))
 
 
 def menu(connection, cursor):
     while True:
-        print("\n1. Ny bokning  2. Sök bokningar  0. Avsluta")
+        print("\n1. Ny bokning  2. Sök bokningar  5. Dagsrapport  0. Avsluta")
         choice = input("Välj: ").strip()
         if choice == "0":
             return
@@ -76,6 +82,15 @@ def menu(connection, cursor):
                 create_booking(connection, cursor)
             elif choice == "2":
                 search_bookings(cursor)
+            elif choice == "5":
+                cursor.execute(
+                    """SELECT rental_date, COUNT(DISTINCT booking_id) AS bookings,
+                              SUM(quantity) AS pairs
+                       FROM booking_details
+                       GROUP BY rental_date
+                       ORDER BY rental_date"""
+                )
+                show_rows(cursor, ("Datum", "Bokningar", "Antal par"))
             else:
                 print("Välj ett nummer från menyn.")
         except ValueError:

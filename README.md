@@ -1,6 +1,6 @@
 # Boka skridskor på isbanan
 
-En kund bokar skridskor till ett datum. Samma bokning kan innehålla flera storlekar och antal par för hela sällskapet. Den 16 januari 2027 bokar Erik ett par till sig själv, Johan två par till sig själv och sitt barn och Anders tre par till sin familj.
+En kund bokar skridskor till ett datum. Samma bokning kan innehålla flera storlekar och antal par för hela sällskapet. Den 16 januari 2027 bokar Erik ett par till sig själv, Johan två par till sig själv och sitt barn och Anders tre par till sin familj. Erik har också en bokning dagen efter.
 
 ## Installera och starta
 
@@ -27,3 +27,5 @@ Ange ditt MySQL-användarnamn och lösenord i programmet. I en ny terminal kör 
 
 Välj 1 och skapa en bokning för kund 1 med storlekarna 42:1 och 32:1.
 Välj 2 och sök sedan efter kundens namn.
+
+Välj 5 för att se antal bokningar och par per datum.
