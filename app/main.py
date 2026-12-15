@@ -1,5 +1,4 @@
 from datetime import date
-from getpass import getpass
 
 import mysql.connector
 from mysql.connector import Error
@@ -120,11 +119,9 @@ def menu(connection, cursor):
 
 def main():
     try:
-        password = getpass("Lösenord för skridskor_app: ")
         with mysql.connector.connect(
             host="127.0.0.1",
             user="skridskor_app",
-            password=password,
             database="skridskobokning",
             autocommit=True,
         ) as connection:
@@ -133,7 +130,7 @@ def main():
     except (EOFError, KeyboardInterrupt):
         print("\nAvslutar.")
     except Error as error:
-        print(f"Kunde inte använda MySQL (fel {error.errno}). Kontrollera servern och lösenordet.")
+        print(f"MySQL-fel {error.errno}. Starta MySQL och följ databassteget i README.")
         return 1
     return 0
 
