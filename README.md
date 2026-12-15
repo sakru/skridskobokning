@@ -25,4 +25,5 @@ Ange ditt MySQL-användarnamn och lösenord i programmet. I en ny terminal kör 
 
 ## Prova programmet
 
-Välj 1 för att visa en bokning med ID, eller 2 för att söka på namn.
+Välj 1 och skapa en bokning för kund 1 med storlekarna 42:1 och 32:1.
+Välj 2 och sök sedan efter kundens namn.

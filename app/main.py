@@ -1,3 +1,4 @@
+from datetime import date
 from getpass import getpass
 
 import mysql.connector
@@ -14,18 +15,35 @@ def show_rows(cursor, headings):
         print(*row, sep=" | ")
 
 
-def show_booking(cursor):
-    booking_id = int(input("Bokningens ID: "))
+def create_booking(cursor):
+    cursor.execute("SELECT customer_id, customer_name FROM customers ORDER BY customer_id")
+    show_rows(cursor, ("Kund-ID", "Kundnamn"))
+    customer_id = int(input("Kundens ID: "))
+    rental_date = date.fromisoformat(input("Datum (ÅÅÅÅ-MM-DD): ").strip())
+
+    cursor.execute("SELECT size FROM skate_sizes ORDER BY size")
+    sizes = [str(row[0]) for row in cursor.fetchall()]
+    print("Storlekar:", ", ".join(sizes))
+
+    entries = input("Storlek:antal, till exempel 42:1 32:1: ").split()
+    if not entries:
+        raise ValueError("Ange minst en storlek.")
+    booking_lines = []
+    for entry in entries:
+        size, quantity = entry.split(":")
+        booking_lines.append((int(size), int(quantity)))
+
     cursor.execute(
-        """SELECT b.booking_id, c.customer_name, b.rental_date, l.size, l.quantity
-           FROM bookings AS b
-           JOIN customers AS c ON c.customer_id = b.customer_id
-           JOIN booking_lines AS l ON l.booking_id = b.booking_id
-           WHERE b.booking_id = %s
-           ORDER BY l.size""",
-        (booking_id,),
+        "INSERT INTO bookings (customer_id, rental_date) VALUES (%s, %s)",
+        (customer_id, rental_date),
     )
-    show_rows(cursor, ("Boknings-ID", "Kundnamn", "Datum", "Storlek", "Antal par"))
+    booking_id = cursor.lastrowid
+    for size, quantity in booking_lines:
+        cursor.execute(
+            "INSERT INTO booking_lines (booking_id, size, quantity) VALUES (%s, %s, %s)",
+            (booking_id, size, quantity),
+        )
+    print(f"Bokning {booking_id} sparad.")
 
 
 def search_bookings(cursor):
@@ -44,14 +62,14 @@ def search_bookings(cursor):
 
 def menu(connection, cursor):
     while True:
-        print("\n1. Visa bokning  2. Sök bokningar  0. Avsluta")
+        print("\n1. Ny bokning  2. Sök bokningar  0. Avsluta")
         choice = input("Välj: ").strip()
         if choice == "0":
             return
 
         try:
             if choice == "1":
-                show_booking(cursor)
+                create_booking(cursor)
             elif choice == "2":
                 search_bookings(cursor)
             else:
